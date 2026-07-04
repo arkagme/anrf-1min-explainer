@@ -5,6 +5,37 @@ from google.genai import types
 
 log = logging.getLogger("script-gen")
 
+_SCRIPT_SCHEMA = types.Schema(
+    type=types.Type.OBJECT,
+    properties={
+        "why_headline":          types.Schema(type=types.Type.STRING),
+        "why_detail":            types.Schema(type=types.Type.STRING),
+        "why_highlight_words":   types.Schema(
+            type=types.Type.ARRAY,
+            items=types.Schema(type=types.Type.STRING),
+        ),
+        "how_headline":          types.Schema(type=types.Type.STRING),
+        "how_detail":            types.Schema(type=types.Type.STRING),
+        "how_highlight_words":   types.Schema(
+            type=types.Type.ARRAY,
+            items=types.Schema(type=types.Type.STRING),
+        ),
+        "impact_headline":       types.Schema(type=types.Type.STRING),
+        "impact_detail":         types.Schema(type=types.Type.STRING),
+        "impact_highlight_words": types.Schema(
+            type=types.Type.ARRAY,
+            items=types.Schema(type=types.Type.STRING),
+        ),
+        "narration":             types.Schema(type=types.Type.STRING),
+    },
+    required=[
+        "why_headline", "why_detail", "why_highlight_words",
+        "how_headline", "how_detail", "how_highlight_words",
+        "impact_headline", "impact_detail", "impact_highlight_words",
+        "narration",
+    ],
+)
+
 SYSTEM_PROMPT = """You are a science communicator for ANRF (Anusandhan National Research Foundation),
 India's national research funding body. Your job is to create concise, accurate, and inspiring
 1-minute explainer video scripts for government-funded research projects, intended for a general
@@ -83,8 +114,9 @@ async def generate_script(
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM_PROMPT,
                 temperature=0.7,
-                max_output_tokens=4096,
+                max_output_tokens=8192,
                 response_mime_type="application/json",
+                response_schema=_SCRIPT_SCHEMA,
                 safety_settings=[
                     {"category": "HARM_CATEGORY_HARASSMENT",       "threshold": "BLOCK_ONLY_HIGH"},
                     {"category": "HARM_CATEGORY_HATE_SPEECH",      "threshold": "BLOCK_ONLY_HIGH"},
@@ -110,7 +142,20 @@ async def generate_script(
         log.error("Raw response (%d chars): %s", len(response.text), response.text[:500])
         if response.candidates:
             log.error("finish_reason=%s", response.candidates[0].finish_reason)
-        raise
+        log.warning("Returning fallback script to avoid 500 crash")
+        return {
+            "why_headline": "Unable to generate",
+            "why_detail": "The AI model returned an incomplete response. Please try again.",
+            "why_highlight_words": [],
+            "how_headline": "Unable to generate",
+            "how_detail": "Please try again.",
+            "how_highlight_words": [],
+            "impact_headline": "Unable to generate",
+            "impact_detail": "Please try again.",
+            "impact_highlight_words": [],
+            "narration": "",
+            "_error": True,
+        }
     except Exception as e:
         log.error("Script gen failed: %s", e)
         raise
