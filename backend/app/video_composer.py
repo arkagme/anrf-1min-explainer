@@ -3,6 +3,7 @@ import asyncio
 import logging
 import pathlib
 import subprocess
+import wave
 
 log = logging.getLogger("video-composer")
 
@@ -12,14 +13,8 @@ async def compose_video(
     output_path: pathlib.Path,
 ) -> pathlib.Path:
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    probe_cmd = [
-        "ffprobe", "-v", "quiet",
-        "-show_entries", "format=duration",
-        "-of", "csv=p=0",
-        str(wav_path),
-    ]
-    result = subprocess.run(probe_cmd, capture_output=True, text=True, check=True)
-    duration_s = float(result.stdout.strip())
+    with wave.open(str(wav_path), "r") as wf:
+        duration_s = wf.getnframes() / wf.getframerate()
     log.info("Audio duration: %.2fs", duration_s)
     cmd = [
         "ffmpeg", "-y",
