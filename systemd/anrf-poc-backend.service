@@ -1,0 +1,21 @@
+[Unit]
+Description=ANRF ARG Video POC Backend
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/anrf-arg-poc/backend
+Environment="PATH=/home/ubuntu/anrf-arg-poc/backend/.venv/bin"
+ExecStart=/home/ubuntu/anrf-arg-poc/backend/.venv/bin/uvicorn app.main:app \
+    --host 127.0.0.1 \
+    --port 8000 \
+    --workers 1 \
+    --log-level info
+Restart=on-failure
+RestartSec=5s
+StandardOutput=append:/home/ubuntu/anrf-arg-poc/logs/backend.log
+StandardError=append:/home/ubuntu/anrf-arg-poc/logs/backend.log
+
+[Install]
+WantedBy=multi-user.target

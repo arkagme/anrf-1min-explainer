@@ -1,0 +1,13 @@
+backend/.venv/
+backend/videos/
+backend/tmp/
+backend/anrf_poc.db
+backend/.env
+frontend/node_modules/
+frontend/dist/
+*.mp4
+*.wav
+*.png
+__pycache__/
+*.pyc
+.DS_Store

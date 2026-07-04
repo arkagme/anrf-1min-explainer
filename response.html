@@ -1,0 +1,700 @@
+
+
+<!doctype html>
+<html>
+
+<head>
+    <!-- Required meta tags -->
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="/SerbReporter\fourtek\prismcss/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/SerbReporter\fourtek\prismcss/font-awesome.min.css">
+    <link rel="stylesheet" href="/SerbReporter\fourtek\prismcss/animate.min.css" />
+    <link rel="stylesheet" href="/SerbReporter\fourtek\prismcss/style.css">
+    <link rel="stylesheet" href="/SerbReporter\fourtek\prismcss/owl.carousel.min.css">
+    <link rel="stylesheet" href="/SerbReporter\fourtek\prismcss/owl.theme.default.min.css">
+<link rel="icon" type="image/png" href="/SerbReporter/fourtek/images/favicon.png">
+<script type="text/javascript" src="/plugins/jquery/jquery.min.js"></script>
+    <meta name="_csrf" content="91cb30c6-271a-4e61-983e-40cb65df22a2" />
+    <meta name="_csrf_header" content="X-CSRF-TOKEN" />
+    <title>SERB-PRISM</title>
+
+<script>
+    // Ensure the script runs after the DOM content has loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get the email text
+        var emailElement = document.getElementById('email');
+        var email = emailElement.textContent || emailElement.innerText;
+
+        // Replace "@" with "[at]" and "." with "[dot]"
+        //email = email.replace(/@/g, '[at]').replace(/\./g, '[dot]');
+
+        // Set the modified email text back to the element
+        emailElement.textContent = email;
+    });
+</script>
+ <script src="/SerbReporter/JS/srUtilities/RedirectUtility.js"></script>
+</head>
+
+<body>
+ <header>
+        <div class="top-header">
+            <div class="container-fluid remove-padding">
+                <div class="row manage-topheader">
+                        <div class="header-img">
+                            <img class="desktopHeder" src="/SerbReporter\fourtek\prismimg\header-image.png">
+                             <img class="formobileHeader" src="/SerbReporter\fourtek\prismimg\mobile-header.png">
+                                                            
+                                                            <div class="">
+                        <div class="link-box">
+                            <ul class="top-links">
+                                
+                                <li><a href="#" class="langauge1 decrease">A<sup>-</sup></a></li>
+                                <li><a href="#" class="langauge1 increase">A<sup>+</sup></a></li>
+                                <li>
+                                    <div class="langauge2 resetMe"><a href="#">A</a></div>
+                                </li>
+                                <li><a href="#" onclick="redirectToFBSite();"><span class="fa fa-facebook"></span></a></li>
+                                <li><a href="#" onclick="redirectToTwitSite();" ><span class="fa fa-twitter"></span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                                                        </div>
+            </div>
+        </div>
+        <div class="main-header">
+            <nav class="navbar navbar-expand-lg sticky-top">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-target="#navbarSupportedContent">
+                   <span class="border-line"></span>
+                    <span class="border-line"></span>
+                    <span class="border-line"></span>
+                </button>
+
+                <!-- Navbar links -->
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav">
+                        <li class="nav-item active">
+                            <a class="nav-link" href="/">Home</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="" id="navbardrop" data-bs-toggle="dropdown">
+                                About Us
+                            </a>
+                            <div class="dropdown-menu menu-style">
+                                <a class="dropdown-item" href="/AboutPrism">About PRISM</a>
+                                <a class="dropdown-item" href="/VisionMissionGoal">Vision & Mission</a>
+                                <a class="dropdown-item" href="/MandateAndObjective">Mandate & Objective</a>
+                                <a class="dropdown-item" href="/Board">The Board</a>
+                                <a class="dropdown-item" href="/OversightCommittee">The Oversight Committee</a>
+                                <a class="dropdown-item" href="/OrganizationChart">Organization Chart</a>
+                                <a class="dropdown-item" href="/SecretaryPage">Secretary's Page</a>
+                                
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/ResearchSupport">Research Support</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/ContactUs">Contact Us </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/feedback">Feedback </a>
+                        </li>
+                    </ul>
+                    <ul class="right-link">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="onlineSubmissionLinkRedirect()" style="cursor: pointer"> Online Submission </a>
+                            <!--                            <a onclick="onlineSubmissionLinkRedirect()" target="_new"  class="topnav_a_button" style="cursor:pointer;">&nbsp;Online Submission&nbsp; </a>-->
+                        </li>
+
+                        <li class="nav-item"><a class="nav-link" href="#" onclick="serbGovLinkRedirect()"> www.serb.gov.in </a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+<!--                    <div class="col-md-2 col-12">
+                        <div class="logo-image">
+                            <img src="/SerbReporter\fourtek\prismimg\transform-text.png" alt="logo">
+                        </div>
+                    </div>-->
+<!--                    <div class="col-md-8 col-12">
+                        <div class="middle-text">
+                            <img src="/SerbReporter\fourtek\prismimg\Prismtext.png" alt="">
+                                                        <p>SERB Project Information System &amp; Management</p>
+                            <p><small>SERB</small> <span>PR</span> oject <span>I</span> nformation <span>S</span> ystem &amp; <span>M</span> anagement<small>&nbsp;(PRISM)</small></p>
+                        </div>
+                    </div>-->
+<!--                    <div class="col-md-2 col-12">
+                        <div class="link-box">
+                            <ul class="top-links">
+                                
+                                <li><a href="#" class="langauge1 decrease">A<sup>-</sup></a></li>
+                                <li><a href="#" class="langauge1 increase">A<sup>+</sup></a></li>
+                                <li>
+                                    <div class="langauge2 resetMe"><a href="#">A</a></div>
+                                </li>
+                                <li><a href="https://www.facebook.com/" target="_blank"><span class="fa fa-facebook"></span></a></li>
+                                <li><a href="https://twitter.com/" target="_blank"><span class="fa fa-twitter"></span></a></li>
+                            </ul>
+                        </div>
+                    </div>-->
+                </div>
+<!--                                                        <div class="header-img">
+                                                            <img src="/SerbReporter\fourtek\prismimg\header-image.png">
+                                                            
+                                                            <div class="">
+                        <div class="link-box">
+                            <ul class="top-links">
+                                
+                                <li><a href="#" class="langauge1 decrease">A<sup>-</sup></a></li>
+                                <li><a href="#" class="langauge1 increase">A<sup>+</sup></a></li>
+                                <li>
+                                    <div class="langauge2 resetMe"><a href="#">A</a></div>
+                                </li>
+                                <li><a href="https://www.facebook.com/" target="_blank"><span class="fa fa-facebook"></span></a></li>
+                                <li><a href="https://twitter.com/" target="_blank"><span class="fa fa-twitter"></span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                                                        </div>
+            </div>
+        </div>
+        <div class="main-header">
+            <nav class="navbar navbar-expand-md sticky-top">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-target="#navbarSupportedContent">
+                   <span class="border-line"></span>
+                    <span class="border-line"></span>
+                    <span class="border-line"></span>
+                </button>
+
+                 Navbar links 
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Home</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="" id="navbardrop" data-bs-toggle="dropdown">
+                                About Us
+                            </a>
+                            <div class="dropdown-menu menu-style">
+                                <a class="dropdown-item" href="/VisionMissionGoal">Vision & Mission</a>
+                                <a class="dropdown-item" href="/MandateAndObjective">Mandate & Objective</a>
+                                <a class="dropdown-item" href="/Board">The Board</a>
+                                <a class="dropdown-item" href="/OversightCommittee">The Oversight Committee</a>
+                                <a class="dropdown-item" href="/OrganizationChart">Organization Chart</a>
+                                <a class="dropdown-item" href="/SecretaryPage">Secretary's Page</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/ResearchSupport">Research Support</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/ContactUs">Contact Us </a>
+                        </li>
+                    </ul>
+                    <ul class="right-link">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="onlineSubmissionLinkRedirect()" style="cursor: pointer"> Online Submission </a>
+                                                        <a onclick="onlineSubmissionLinkRedirect()" target="_new"  class="topnav_a_button" style="cursor:pointer;">&nbsp;Online Submission&nbsp; </a>
+                        </li>
+
+                        <li class="nav-item"><a class="nav-link" href="#" onclick="serbGovLinkRedirect()"> www.serb.gov.in </a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>-->
+    </header>
+ <section id="for-fixed">
+
+        <ul>
+            <li><a href="/FundingDetails"><span class="fa fa-tasks"></span> <span class="hover-icon-show">Project Listing</span></a></li>
+            <li><a href="/Search"><span class="fa fa-search"></span> <span class="hover-icon-show">Search</span></a></li>
+            <li><a href="/EquipmentSearch"><span class="fa fa-cog"></span> <span class="hover-icon-show">Equipment</span></a></li>
+            <li><a href="/ResearchOutcome"><span class="fa fa-flask"> </span> <span class="hover-icon-show">Research Outcome</span></a></li>
+        </ul>
+    </section>  
+    <section id="onlineProposalForm">
+        <input type="hidden" id="hiddenProposalId" value="c30d04090302a348c1705f83b93c63d24b0177d4223aa5cbc1d65621574e181bf0a6f1aa03bc3eb87cbb3c252b649b3a10b381b6a10af175ee07724c59e41d395471008a90377ba63a831bc1f70ef335d306f23af9e7767d2d2f9116" />
+        <div class="container-fluid">
+            <div class="profileDetail-heading">
+                <input type="hidden" id="pid" value="542025005565" />
+                
+                <h4 id="projectTitleHeader"><span>Project Title: &nbsp;</span>Specific properties guided explainable small molecule generation combining GenAI and Multi-view Kernel model</h4>
+            <button type="button" class="btn badge-danger " onclick="closeNewTab();" >Close</button>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-12">
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="profile-expanded">
+        <div class="container-fluid">
+            <div class="profile-expanded-heading halfdiv">
+                <h4> <i class="fa fa-info-circle"></i> Project Information</h4>
+                 <h4> <i class="fa fa-info-circle"></i> Project Output</h4>
+            </div>
+            <div class="row mx-5" id="projectInformationInfoBoxesDiv">
+                <div class="col-md-3 col-12">
+                    <div class="coas-detail mb-4">
+                        <p>File Number</p>
+                        <h4 id="fileNo">ANRF/ARG/2025/000074</h4>
+                        
+                    </div>
+                    <div class="coas-detail coas-detail-1">
+                        <p>Project Cost</p>
+                        <h4><span id="projectCost">0</span></h4>
+                        
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3 col-12">
+                    <div class="coas-detail coas-detail-2 mb-4">
+                         <p>Start Date</p>
+                        <h4 id="projectStartDate">05-Jun-2026</h4>
+                       
+                    </div>
+
+    
+                    <div class="coas-detail coas-detail-3">
+                        <p>Status</p>
+                        <h4 id="projectStatus">Ongoing</h4>
+                        
+                    </div>
+
+                        
+                </div>
+
+                <div class="col-md-3 col-12">
+                    <a id="publicationsInfoBox" href="#publicationDetailsOuterDiv" onclick="projectOutputOnClickFunction(this)" class="font-iconleft font-iconleft-1 mb-4">
+                        <div class="icons-font">
+                            <i class="fa fa-book"></i>
+                        </div>
+
+                        <div class="coas-copy">
+                             <p>Publications</p>
+                            <h4 id="publicationCount"></h4>
+                           
+                        </div>
+                    </a>
+
+                    <a class="font-iconleft font-iconleft-2" id="patentsInfoBox" href="#patentsDetailsOuterDiv" onclick="projectOutputOnClickFunction(this)">
+                        <div class="icons-font">
+                            <i class="fa fa-superpowers"></i>
+                        </div>
+
+                        <div class="coas-copy">
+                            <p>Patents</p>
+                            <h4 id="patentsCount">0</h4>
+                            
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-3 col-12">
+                    <a class="font-iconleft font-iconleft-3 mb-4" id="manpowerTrainedInfoBox" href="#manpowerTrainedDetailsOuterDiv" onclick="projectOutputOnClickFunction(this)">
+                        <div class="icons-font">
+                            <i class="fa fa-user-plus"></i>
+                        </div>
+
+                        <div class="coas-copy">
+                             <p>Manpower Trained</p>
+                            <h4 id="manpowerTrainedCount">0</h4>
+                           
+                        </div>
+                    </a>
+
+                    <a id="euipmentSanctionedInfoBox" href="#equipmentSanctionedDetailsOuterDiv" onclick="projectOutputOnClickFunction(this)" class="font-iconleft font-iconleft-4">
+                        <div class="icons-font">
+                            <i class="fa fa-wrench"></i>
+                        </div>
+
+                        <div class="coas-copy">
+                             <p> Equipment Sanctioned</p>
+                            <h4 id="equipmentSanctionedCount">0</h4>
+                           
+                        </div>
+                    </a>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!--    <section id="projectOutputInfoBoxesOuterDiv">
+        <div class="container-fluid">
+            <div class="profile-expanded-heading">
+                <h4> <i class="fa fa-tasks"></i> Project Output</h4>
+            </div>
+            <div class="row mx-5">
+
+
+
+                <div class="col-md-3 col-12">
+
+                </div>
+
+            </div>
+        </div>
+    </section>-->
+
+    <section id="profile-expand">
+        <div class="container-fluid">
+            <div class="profile-main-heading-pp">
+                <h4> <i class="fa fa-address-card"></i> PI Details</h4>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-12 px-5">
+                    <div class="Institute-wrapper2">
+                        <div class="insituet-name-1">
+                            <h5>Name</h5>
+                            <p>Dr. Sahely  Bhadra</p>
+                        </div>
+                    </div>
+
+                    <div class="Institute-wrapper">
+                        <div class="insituet-name">
+                            <h5>Institute Name</h5>
+                            <p>Indian Institute of Technology Palakkad  </p>
+                        </div>
+                    </div>
+
+                    <div class="insitute-adresswrapper">
+                        <div class="insitute-address">
+                            <h5>Institute Address</h5>
+                            <p>PO, Kanjikode-Malampuzha Road, West Kanjikode, Pudusserry West, Kanjikode</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-12 px-5">
+                    <div class="inasitute-departmentwrapper">
+
+                        <div class="insitutedeparment-email">
+                            <h5>Email</h5>
+                            <p id="email">sahely[at]iitpkd[dot]ac[dot]in</p>
+                        </div>
+
+
+                        <div class="degignation">
+                            <h5>Designation</h5>
+                            <p>Associate Professor</p>
+                        </div>
+
+                        <div class="diparment-name">
+                            <h5>Department</h5>
+                            <p>Data Science </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <section id="co-profile-expand">
+        <div class="container-fluid" id="coPiDetailsOuterDiv">
+            <div class="profile-main-heading-pp" id="coPiDetailsHeaderDiv">
+                <h4> <i class="fa fa-address-card"></i> CO-PI Details</h4>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-12">
+                    <div class="table-responsive detail-responsive-table">
+                        <table class="table table-bordered " id="coPiDetailsTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Institute</th>
+                                    <th>Institute Address</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                    
+                                        
+                                            <tr>
+                                                <td>
+                                                    Dr. Pratiti  Bhadra
+                                                </td>
+                                                <td>Amrita Vishwa Vidyapeetham (Coimbatore Campus)</td>
+                                                <td>Amritanagar,TAMIL NADU,641112</td>
+                                            </tr>
+                                        
+                                    
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+    <section id="profile-expd" id="projectSummaryDetailsOuterDiv">
+        <div class="container-fluid" id="projectSummaryDetailsHeaderDiv">
+            <div class="profile-main-heading-pp">
+                <h4> <i class="fa fa-address-card"></i> Project Summary</h4>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-12 px-5">
+                    <div class="projetName-summery" id="projectSummaryContentDiv">
+                        <p>[Rationale of Research] Developing diverse, novel, and pharmacologically optimized ligands for therapeutic targets remains a central challenge in drug discovery. While recent AI-driven generative models have demonstrated promising efficiency, their predominant focus on single-parameter optimization, such as drug-likeness, lipophilicity, or toxicity, limits their clinical relevance and applicability. Effective drug development requires balancing multiple critical properties—such as reducing toxicity while enhancing potency and binding affinity—to ensure therapeutic benefit and clinical success. Innovative extensions to state-of-the-art generative models are essential to reconcile these competing objectives. This project proposes a unified framework that integrates generative molecular graph models with lightweight, kernel-based discriminative models to enforce multi-property constraints during generation. The goal is to guide the model to produce molecules that meet comprehensive pharmacological criteria. Dr. Sahely specializes in graph-based generative models and kernel methods for diverse data. Dr. Pratiti brings expertise in molecular modeling and AI-driven drug discovery, supporting model development and validation. [Scientific Objectives] It is not well understood how current generative models behave when tasked with optimizing multiple, potentially conflicting properties. Nor is it clear how such models converge to generate valid molecules amid competing objectives and alternative solutions. This project aims to: 1) Leverage multi-view kernel methods alongside generative AI for accurate multi-property prediction, 2) Optimize multiple pharmacological properties while generating novel 3D molecular structures,3) Enhance explainability by linking molecular substructures (motifs) to predicted properties, and 4) Integrate biomolecular simulations to evaluate structural stability, interaction profiles and functional mechanism of the generated compounds. [Hypothesis to be tested] We hypothesize that our generative model can produce target-specific, drug-like molecules with optimized multi-property profiles—including selectivity, pharmacokinetics, pharmacodynamics, and synthetic accessibility—across diverse protein families (e.g., kinases, GPCRs, nuclear receptors). [Main experiments to be carried out] We plan to experimentally validate our hypothesis through the following evaluations: (i) chemical validity, (ii) drug-likeness, (iii) structural uniqueness, (iv) reproducibility of the generated molecules, and (v) alignment of their predicted properties with the desired pharmacological profiles. We will design novel, drug-like molecules targeting at least five structurally diverse proteinsrepresenting key therapeutic classes. Molecular docking will identify optimal binding poses, followed by molecular dynamics simulations to assess stability, atomic-level interaction of the protein–ligand complex. [Significance to fundamental understanding] This study will advance AI-driven drug discovery by introducing a new paradigm for explainable molecular generation that optimizes multiple drug properties while incorporating biophysical validation. While current generative models can produce chemically valid novel molecules, it remains unclear whether such models can generate molecules that simultaneously satisfy multiple, potentially conflicting, pharmacological properties. Our approach—linking molecular substructures (motifs) to specific properties—advances the fundamental understanding of how generative AI can produce molecules that are not only novel and valid but also explainable and practically relevant. By linking conformational dynamics to multi-property optimization across diverse targets, we establish a physics-based foundation for molecular generation, enhancing mechanistic understanding. This advances AI-driven drug discovery beyond performance metrics to reveal fundamental principles of successful molecular design.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+     <section>
+        <div class="container-fluid" id="manpowerDetailsOuterDiv">
+            <div class="profile-main-heading-pp" id="manpowerSanctionedDetailsOuterDiv">
+<!--                <h4> <i class="fa fa-user-plus"></i> Manpower Details</h4>-->
+            </div>
+            <div>
+                
+                <div class="row">
+                    <div class="col-md-6 col-12">
+                        <div class="profile-main-heading-pp">
+                <h4> <i class="fa fa-address-card"></i> Manpower sanctioned</h4>
+            </div>
+                        <div class="table-responsive detail-responsive-table">
+                            <table class="table table-bordered" id="manpowerSanctionTable" style="width: 100%">
+                                <thead>
+                                    <tr>
+                                        <th>Manpower Type</th>
+                                        <th>Number</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+
+                <div class="col-md-6 col-12" id="equipmentSanctionedDetailsOuterDiv">
+                     <div class="profile-main-heading-pp">
+                <h4> <i class="fa fa-address-card"></i> Equipment Sanctioned</h4>
+            </div>
+                    <div class="table-responsive detail-responsive-table" id="equipmentSanctionedDetailsHeaderDiv">
+                        <table class="table table-bordered" id="equipmentSanctionedTable" style="width: 100%">
+                            <thead>
+                                <tr>
+                                    <th>Generic Name</th>
+                                    <th>Make</th>
+                                    <th>Model</th>
+                                    
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+    <section id="profile-publication">
+        <div class="container-fluid" id="publicationDetailsOuterDiv">
+            <div class="profile-main-heading-pp" id="publicationDetailsHeaderDiv">
+                <h4> <i class="fa fa-book"></i> Publications <span id="publicationCountLbl">0</span></h4>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-12 px-5">
+                    <!--                    <div class="projetName-publication">
+                        <ol>
+                            <li><a href="#"> Synthesis of new cyclazines and 4,5-diaryl-1H-pyrrol-3(2H)-one units in discoipyrroles from indolizinone-DMAD cycloadducts</a>
+                                <div class="publication-pi">
+                                    <p>Jais K. and Muraleedharan K. M, ORGANIC & BIOMOLECULAR CHEMISTRY, Volume : 17, pp. 8832-8848 (undefined)</p>
+                                </div>
+                            </li>
+
+                            <li><a href="#"> 1âHydroxymethylâ7âoxabicyclo[2.2.1]heptâ2âene skeleton in enantiopure form through enzymatic kinetic resolution</a>
+                                <div class="publication-pi">
+                                    <p>U. C. Reddy and Muraleedharan K. M, CHIRALITY, Volume : 31, pp. 336-347 (undefined)</p>
+                                </div>
+                            </li>
+
+                            <li><a href="#"> Serine- and threonine-derived diamine equivalents for site-specific incorporation of platinum centers in peptides, and the anticancer potential of these conjugates</a>
+                                <div class="publication-pi">
+                                    <p>Sateeshkumar K., Kasipandi V., Soumya S., Nalini V., Karunagaran D. and Muraleedharan K. M, NEW JOURNAL OF CHEMISTRY, Volume : 42, pp. 2450-2458 (undefined)</p>
+                                </div>
+                            </li>
+
+                            <li><a href="#"> Gel-based supramolecular ON-OFF switch from aryl-triazolyl peptides with excellent chiro-optical, thixotropic, and self-healing characteristics</a>
+                                <div class="publication-pi">
+                                    <p>Bhartendu K. S. and Muraleedharan K. M, Soft Matter, Volume : 14, pp. 1631-1636 (undefined)</p>
+                                </div>
+                            </li>
+
+                            <li><a href="#"> From helical supramolecular arrays to gel-forming networks: lattice restructuring and aggregation control in peptide-based sulfamides to integrate new functional attributes</a>
+                                <div class="publication-pi">
+                                    <p>Saripalli V. Raghava, Bhartendu K. S., Ramshad K., Sudhadevi A., Babu V. and Muraleedharan K. M, Soft Matter, Volume : 14, pp. 2357-2364 (undefined)</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>-->
+                    <div id="publicationDetailsDiv"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="container-fluid">
+            <div class="row manage-footercontent">
+                <div class="col-md-4">
+                    <div class="footer-wrapper">
+                        <a href="#"><img src="/SerbReporter\fourtek\prismimg/foote-logo.png"></a>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="footer-text">
+
+                        <p>This is the subsidiary Website of Science and Engineering Research Board, <br>
+                            Department of Science & Technology, Government of India</p>
+                        <p>Â© 2018-2019 GOVERNMENT OF INDIA. All rights reserved | Designed & Developed By : CDAC Noida</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="SerbReporter/fourtek/prismjs/jquery.slim.min.js" ></script>
+    
+    <script src="/SerbReporter/fourtek/prismjs/csrfToken.js"></script>
+    <script src="SerbReporter/fourtek/prismjs/popper.min.js" ></script>
+    <script src="/SerbReporter/fourtek/prismjs/bootstrap.min.js"></script>
+
+    <script type="text/javascript" src="/SerbReporter\fourtek\prismjs/owl.carousel.min.js"></script>
+
+    <script src="/plugins/jquery-datatable/jquery.dataTables.js"></script>
+    <script src="/plugins/jquery-datatable/skin/bootstrap/js/dataTables.bootstrap.js"></script>
+    <script src="/SerbReporter/JS/srUtilities/srUtilities.js"></script>
+    <script src="/OfficersDashboard/JS/utilitiesJS.js"></script>
+    <script type="text/javascript" src="/SerbReporter/JS/srUtilities/ftUtilities.js"></script>
+    <script type="text/javascript" src="/SerbReporter/JS/srSingleProposalJS/srOnlineSingleProposalDetailsJS.js"></script>
+    <script>
+        $(document).ready(function() {
+            $(".owl-one").owlCarousel({
+                loop: false,
+                autoplay: true,
+                autoplayHoverPause: true,
+                autoplayTimeout: 2000,
+                items: 1,
+                dots: false,
+                rewind: true
+            });
+
+            $('.owl-two').owlCarousel({
+                loop: true,
+                margin: 10,
+                nav: false,
+                responsiveClass: true,
+                autoplay: true,
+                margin: 20,
+                stagePadding: 10,
+                autoplayTimeout: 2000,
+                autoplayHoverPause: true,
+                responsive: {
+                    0: {
+                        items: 5
+                    },
+                    600: {
+                        items: 5
+                    },
+                    1000: {
+                        items: 5
+                    }
+                }
+
+            });
+
+            $('ul.navbar-nav li.dropdown').hover(function() {
+                $(this).find('.dropdown-menu').stop(true, true).delay(200).fadeIn(500);
+            }, function() {
+                $(this).find('.dropdown-menu').stop(true, true).delay(200).fadeOut(500);
+            });
+
+
+            $('.navbar-nav > li > a').on('click', function(e) {
+                var href = $(this).attr('href');
+                $('html, body').animate({
+                    scrollTop: $(href).offset().top
+                }, '1000');
+                e.preventDefault();
+
+            });
+
+
+            $(document).ready(function() {
+                $('.manage-nv-tabs li a').click(function(e) {
+
+                    $('.manage-nv-tabs li.active').removeClass('active');
+
+                    var $parent = $(this).parent();
+                    $parent.addClass('active');
+                    e.preventDefault();
+                });
+            });
+
+
+        });
+    </script>
+
+    <script>
+        var modal = document.getElementById("myModal");
+        var btn = document.getElementById("myBtn");
+        var span = document.getElementsByClassName("close")[0];
+        btn.onclick = function() {
+            modal.style.display = "block";
+        }
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+    <script>
+        $(window).scroll(function() {
+            var scroll = $(window).scrollTop();
+
+            if (scroll >= 200) {
+                $(".main-header").addClass("darkHeader");
+            } else {
+                $(".main-header").removeClass("darkHeader");
+            }
+        });
+    </script>
+
+</body>
+
+</html>
