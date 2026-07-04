@@ -224,6 +224,16 @@ async def start_video_gen(project_id: str):
 @app.get("/api/projects/{project_id}/status")
 async def project_status(project_id: str):
     async def event_generator():
+        with get_conn() as conn:
+            past = conn.execute(
+                "SELECT step, status, message FROM pipeline_events "
+                "WHERE project_id = ? ORDER BY id",
+                (project_id,),
+            ).fetchall()
+        for row in past:
+            yield {"data": json.dumps({"step": row["step"], "status": row["status"], "message": row["message"]})}
+            if row["step"] == "done" or row["status"] == "failed":
+                return
         queue = asyncio.Queue()
         SSE_BUS.setdefault(project_id, []).append(queue)
         try:
