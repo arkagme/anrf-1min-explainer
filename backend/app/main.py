@@ -147,6 +147,7 @@ async def gen_script(project_id: str):
         institute=r["institute"],
         sub_area=r["sub_area"],
         rationale=r["rationale"],
+        scheme_name=r.get("scheme_name", "Advanced Research Grant"),
     )
     with get_conn() as conn:
         conn.execute("""

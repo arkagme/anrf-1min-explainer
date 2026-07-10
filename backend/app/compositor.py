@@ -51,14 +51,22 @@ def _img_to_b64(png_bytes: bytes | None) -> str:
     return base64.b64encode(png_bytes).decode()
 
 def _title_size(title: str) -> int:
+    # Dynamic sizing: longer titles get a smaller font so they always fit
+    # in the 4-line clamp.  Roughly 60 chars per line at the largest size.
     n = len(title)
+    if n < 40:
+        return 80
     if n < 60:
-        return 38
-    if n < 90:
-        return 34
-    if n < 130:
-        return 28
-    return 24
+        return 74
+    if n < 80:
+        return 64
+    if n < 110:
+        return 54
+    if n < 150:
+        return 44
+    if n < 200:
+        return 36
+    return 30
 
 def _domain_emoji(sub_area: str) -> str:
     sub = sub_area.lower()
@@ -140,3 +148,45 @@ async def render_infographic(
         tmp_html.unlink(missing_ok=True)
     log.info("Infographic rendered -> %s (%d bytes)", output_path, output_path.stat().st_size)
     return output_path
+
+
+def render_section_zoom_pngs(
+    full_png: pathlib.Path,
+    out_dir: pathlib.Path,
+    zoom_factor: float = 1.55,
+) -> list[pathlib.Path]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    full = PILImage.open(full_png)
+    W, H = full.size  # 1080 × 1920
+    cw = int(W / zoom_factor)
+    ch = int(H / zoom_factor)
+    cx = W // 2  # 540
+    section_centers = {
+        "intro":   H // 2,
+        "why":     731,
+        "how":     1049,
+        "impact":  1367,
+        "closing": H // 2,
+    }
+    out_paths: list[pathlib.Path] = []
+    for label, cy in section_centers.items():
+        left = cx - cw // 2
+        top  = cy - ch // 2
+        if top < 0:
+            top = 0
+        if top + ch > H:
+            top = H - ch
+        if top < 0:
+            top = 0
+        right = left + cw
+        bottom = top + ch
+        section = full.crop((left, top, right, bottom))
+        zoomed = section.resize((W, H), PILImage.LANCZOS)
+        out = out_dir / f"{full_png.stem}_{label}.png"
+        zoomed.save(out)
+        out_paths.append(out)
+    log.info(
+        "Rendered %d zoom PNGs (%.1fx) in %s",
+        len(out_paths), zoom_factor, out_dir,
+    )
+    return out_paths

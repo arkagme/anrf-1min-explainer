@@ -10,7 +10,7 @@ from app.database import get_conn
 from app.image_gen import generate_section_image
 from app.tts import synthesize
 from app.compositor import render_infographic
-from app.video_composer import compose_video
+from app.video_composer import compose_zoomed_video
 
 log = logging.getLogger("pipeline")
 
@@ -104,11 +104,11 @@ async def run_pipeline(project_id: str):
         await _emit(project_id, "synthesize_audio", "done", "Audio synthesis complete")
 
         await _emit(project_id, "compose_video", "started",
-                    "Composing final video with FFmpeg...")
+                    "Composing final video with dynamic zoom...")
         videos_dir = pathlib.Path(settings.videos_dir)
         videos_dir.mkdir(parents=True, exist_ok=True)
         mp4_path = videos_dir / f"{project_id}.mp4"
-        await compose_video(png_path, wav_path, mp4_path)
+        await compose_zoomed_video(png_path, wav_path, mp4_path)
         png_path.unlink(missing_ok=True)
         wav_path.unlink(missing_ok=True)
 

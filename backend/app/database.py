@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS projects (
     total_cost      INTEGER,
     sanction_date   TEXT,
     status          TEXT,
+    scheme_name     TEXT,
     rationale       TEXT,
     scraped_at      TEXT,
     script_why_headline     TEXT,
@@ -84,6 +85,11 @@ def _normalize_text(value: str) -> str:
 def init_db():
     with get_conn() as conn:
         conn.executescript(SCHEMA)
+        # Migration: add scheme_name column (graceful if already exists)
+        try:
+            conn.execute("ALTER TABLE projects ADD COLUMN scheme_name TEXT")
+        except sqlite3.OperationalError:
+            pass
     seed_projects()
     log.info("DB initialised at %s", DB_PATH)
 
@@ -92,6 +98,15 @@ def seed_projects():
         raw = json.load(f)
     proposals = raw["dataTableData"]
     with get_conn() as conn:
+        # Backfill scheme_name for any existing rows that lack it
+        for p in proposals:
+            pid = str(p["numProposalId"])
+            scheme = p.get("strSchemeName", "Advanced Research Grant").strip()
+            conn.execute(
+                "UPDATE projects SET scheme_name=? WHERE id=? AND (scheme_name IS NULL OR scheme_name='')",
+                (scheme, pid),
+            )
+
         existing = conn.execute("SELECT COUNT(*) FROM projects").fetchone()[0]
         if existing >= len(proposals):
             return
@@ -99,8 +114,9 @@ def seed_projects():
             conn.execute("""
                 INSERT OR IGNORE INTO projects
                   (id, encoded_id, file_num, title, pi_name, institute, state,
-                   sub_area, broad_area, gender, total_cost, sanction_date, status)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+                   sub_area, broad_area, gender, total_cost, sanction_date, status,
+                   scheme_name)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             """, (
                 str(p["numProposalId"]),
                 p["encodedProposalId"],
@@ -115,6 +131,7 @@ def seed_projects():
                 int(p.get("totalCost") or 0),
                 p.get("sanctionDate"),
                 p.get("strStatus", "Ongoing"),
+                p.get("strSchemeName", "Advanced Research Grant").strip(),
             ))
         for row in conn.execute("SELECT id, pi_name, institute FROM projects").fetchall():
             norm_name = _normalize_text(row["pi_name"] or "")
